@@ -60,3 +60,27 @@ app.use(
     },
   }),
 );
+
+app.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    message: "AgriSense AI RESTful Web Service",
+    orm: "Sequelize",
+    docs: "/api-docs",
+    openapi: "/api-docs.json",
+    health: "/api/health",
+  });
+});
+
+app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/plants", plantRoutes);
+app.use("/api/diagnoses", diagnosisRoutes);
+app.use("/api/schedules", scheduleRoutes);
+app.use("/api/catalog", catalogRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;
