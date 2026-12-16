@@ -50,3 +50,10 @@ CREATE TABLE IF NOT EXISTS disease_catalog (
   treatment_guide TEXT NOT NULL,
   updated_by UUID REFERENCES users(id) ON DELETE SET NULL
 );
+
+-- Indexes for common query & search paths
+CREATE INDEX IF NOT EXISTS idx_plants_user_id ON plants(user_id);
+CREATE INDEX IF NOT EXISTS idx_ai_diagnoses_plant_id ON ai_diagnoses(plant_id);
+CREATE INDEX IF NOT EXISTS idx_care_schedules_plant_id ON care_schedules(plant_id);
+CREATE INDEX IF NOT EXISTS idx_care_schedules_date ON care_schedules(schedule_date);
+CREATE INDEX IF NOT EXISTS idx_disease_catalog_name ON disease_catalog(disease_name);
