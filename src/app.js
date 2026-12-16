@@ -38,3 +38,25 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // Static access for uploaded images in local / ephemeral storage
 app.use("/uploads", express.static(LOCAL_UPLOAD_DIR));
+
+// OpenAPI JSON & Swagger UI (CDN-backed assets for Vercel Serverless compatibility)
+const SWAGGER_CDN_BASE = "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.18.2";
+app.get("/api-docs.json", (_req, res) => {
+  res.status(200).json(swaggerSpec);
+});
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    customSiteTitle: "AgriSense AI — Swagger UI API Docs",
+    customCssUrl: `${SWAGGER_CDN_BASE}/swagger-ui.min.css`,
+    customJs: [
+      `${SWAGGER_CDN_BASE}/swagger-ui-bundle.min.js`,
+      `${SWAGGER_CDN_BASE}/swagger-ui-standalone-preset.min.js`,
+    ],
+    swaggerOptions: {
+      persistAuthorization: true,
+      docExpansion: "list",
+    },
+  }),
+);
