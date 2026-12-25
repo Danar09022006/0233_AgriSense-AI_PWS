@@ -64,7 +64,7 @@ app.use(
 app.get("/", (_req, res) => {
   res.json({
     success: true,
-    message: "AgriSense AI RESTful Web Service",
+    message: "AgriSense AI RESTful Web Services",
     orm: "Sequelize",
     docs: "/api-docs",
     openapi: "/api-docs.json",
