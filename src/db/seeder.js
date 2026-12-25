@@ -11,6 +11,8 @@ import {
 } from "../models/index.js";
 import { initDatabase } from "./initDb.js";
 
+const __filename = fileURLToPath(import.meta.url);
+
 // Fixed deterministic UUIDs so seeder is idempotent and easy to reference in testing
 const IDS = {
   adminUser: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
