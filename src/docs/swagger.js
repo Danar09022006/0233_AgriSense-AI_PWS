@@ -29,11 +29,6 @@ const swaggerSpec = {
     },
     { name: "Schedules", description: "Fitur 4 CRUDS — Jadwal perawatan tanaman" },
     { name: "Catalog", description: "Fitur 5 CRUDS — Katalog ensiklopedia penyakit tanaman" },
-    {
-      name: "Chatbot",
-      description:
-        "Asisten Agronomi AgriSense Bot (Gemini AI Multimodal, Konteks Database, & Riwayat Chat)",
-    },
   ],
   components: {
     securitySchemes: {
@@ -152,22 +147,6 @@ const swaggerSpec = {
             nullable: true,
             example: "Dr. Agr. Budi Santoso (Pakar)",
           },
-        },
-      },
-      ChatMessage: {
-        type: "object",
-        properties: {
-          id: { type: "string", format: "uuid" },
-          user_id: { type: "string", format: "uuid" },
-          sender: { type: "string", enum: ["user", "assistant"], example: "assistant" },
-          message: {
-            type: "string",
-            example:
-              "Bercak bulat cokelat dengan pusat abu-abu pada cabai mengindikasikan Cercospora.",
-          },
-          image_url: { type: "string", nullable: true },
-          interaction_id: { type: "string", nullable: true },
-          created_at: { type: "string", format: "date-time" },
         },
       },
     },
@@ -996,86 +975,6 @@ const swaggerSpec = {
         responses: {
           200: { description: "Katalog berhasil dihapus" },
           403: { description: "Khusus role admin" },
-        },
-      },
-    },
-    "/api/chat": {
-      post: {
-        tags: ["Chatbot"],
-        summary:
-          "Kirim pesan teks dan/atau foto daun ke AgriSense Bot (Mode Publik atau Login JWT)",
-        description:
-          "Dapat digunakan langsung tanpa token (mode publik, memakai konteks katalog penyakit) maupun dengan Bearer Token (mode terautentikasi: menyertakan konteks tanaman, riwayat diagnosa AI, jadwal perawatan pribadi, serta menyimpan riwayat chat ke PostgreSQL).",
-        security: [{}, { BearerAuth: [] }],
-        requestBody: {
-          required: true,
-          content: {
-            "multipart/form-data": {
-              schema: {
-                type: "object",
-                properties: {
-                  message: {
-                    type: "string",
-                    example:
-                      "Daun cabai saya ada bercak cokelat dengan pusat abu-abu, penyakit apa ini?",
-                  },
-                  image: {
-                    type: "string",
-                    format: "binary",
-                    description: "Opsional: foto daun tanaman (JPEG/PNG/WEBP, maks 5MB)",
-                  },
-                  previous_interaction_id: { type: "string" },
-                },
-              },
-            },
-            "application/json": {
-              schema: {
-                type: "object",
-                properties: {
-                  message: {
-                    type: "string",
-                    example: "Bagaimana cara mengatasi bercak daun Cercospora pada cabai?",
-                  },
-                  image_base64: { type: "string" },
-                  mime_type: { type: "string", example: "image/jpeg" },
-                  previous_interaction_id: { type: "string" },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          200: { description: "Balasan AgriSense Bot berhasil dihasilkan" },
-          400: { description: "Pesan dan gambar kosong atau input tidak valid" },
-          503: { description: "GEMINI_API_KEY belum dikonfigurasi" },
-        },
-      },
-    },
-    "/api/chat/history": {
-      get: {
-        tags: ["Chatbot"],
-        summary: "Ambil riwayat percakapan chatbot milik pengguna yang sedang login",
-        security: [{ BearerAuth: [] }],
-        parameters: [
-          {
-            name: "limit",
-            in: "query",
-            schema: { type: "integer", default: 100 },
-            description: "Batas jumlah pesan yang diambil (maksimal 200)",
-          },
-        ],
-        responses: {
-          200: { description: "Riwayat chat berhasil diambil" },
-          401: { description: "Memerlukan Bearer Token" },
-        },
-      },
-      delete: {
-        tags: ["Chatbot"],
-        summary: "Hapus seluruh riwayat percakapan chatbot milik pengguna aktif",
-        security: [{ BearerAuth: [] }],
-        responses: {
-          200: { description: "Riwayat chat berhasil dibersihkan" },
-          401: { description: "Memerlukan Bearer Token" },
         },
       },
     },
