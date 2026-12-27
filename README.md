@@ -10,11 +10,11 @@ Proyek ini disusun untuk memenuhi ketentuan **Final Project Pengembangan Web Ser
 
 | Komponen                              | Tautan                                                                                               |
 | :------------------------------------ | :--------------------------------------------------------------------------------------------------- |
-| **GitHub Repository**                 | `https://github.com/Danar09022006/0233_AgriSense-AI_PWS.git`                                         |
-| **Deployment Vercel (Base URL)**      | `https://<nama-project>.vercel.app` _(isi setelah deploy Vercel)_                                    |
-| **Swagger UI Online (`/api-docs`)**   | `https://<nama-project>.vercel.app/api-docs` _(isi setelah deploy Vercel)_                           |
-| **Entity Relationship Diagram (ERD)** | `[https://docs.google.com/document/d/1QHvxcIf6vTxfFzkav9nsqc2QzVIhWWNS_Q3_5QmU2p4/edit?usp=sharing]` |
-| **Use Case Diagram**                  | `[https://docs.google.com/document/d/1QHvxcIf6vTxfFzkav9nsqc2QzVIhWWNS_Q3_5QmU2p4/edit?usp=sharing]` |
+| **GitHub Repository**                 | https://github.com/Danar09022006/0233_AgriSense-AI_PWS.git                                         |
+| **Deployment Vercel (Base URL)**      | https://0233-agri-sense-ai-pws.vercel.app                                    |
+| **Swagger UI Online (`/api-docs`)**   | https://0233-agri-sense-ai-pws.vercel.app/api-docs                           |
+| **Entity Relationship Diagram (ERD)** | https://docs.google.com/document/d/1QHvxcIf6vTxfFzkav9nsqc2QzVIhWWNS_Q3_5QmU2p4/edit?usp=sharing |
+| **Use Case Diagram**                  | https://docs.google.com/document/d/1QHvxcIf6vTxfFzkav9nsqc2QzVIhWWNS_Q3_5QmU2p4/edit?usp=sharing |
 
 ---
 
