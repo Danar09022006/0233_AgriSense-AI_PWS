@@ -10,7 +10,7 @@
     "db:init": "node src/db/initDb.js",
     "db:seed": "node src/db/seeder.js",
     "db:seed:reset": "node src/db/seeder.js --reset",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test test/*.test.js"
   },
   "keywords": [
     "agrisense",

@@ -24,8 +24,8 @@ Proyek ini disusun untuk memenuhi ketentuan **Final Project Pengembangan Web Ser
 
 ### Minggu ke-1
 
-- **Inisialisasi & Setup Lingkungan** : inisialisasi proyek node.js (ES modulse) dan Express.js, konfigurasi `.env`, `.gitignore`, `package.json`, serta manajemen variabel.
-- **Pondasi Server** : pengaturan server utama `src/server.js`, dan `src/app,js`.
+- **Inisialisasi & Setup Lingkungan** : inisialisasi proyek Node.js (ES modules) dan Express.js, konfigurasi `.env`, `.gitignore`, `package.json`, serta manajemen variabel.
+- **Pondasi Server** : pengaturan server utama `src/server.js` dan `src/app.js`.
 - **Perancangan Database** : Perancangan skema PostgreSQL 5 entitas berelasi (`users`, `plants`, `ai_diagnoses`, `care_schedules`,`disease_catalog`), seeder data awal, integrasi layanan diagnosis penyakit daun berbasis Google Gemini AI.
 - **Pemodelan 5 Entitas & Relasi Sequelize** : pembuatan layer model di `src/models/` (`User.js`, `Plant.js`, `AiDiagnosis.js`, `CareSchedule.js`, `DiseaseCatalog.js`) beserta definisi asosiasi `hasMany` dan `belongsTo` antar-entitas di `src/models/index.js`.
 
@@ -33,7 +33,7 @@ Proyek ini disusun untuk memenuhi ketentuan **Final Project Pengembangan Web Ser
 
 ### Minggu ke-2
 
-- **Penanganan Error Handling & Validasi** : pembuatan `AppError`, `asyncHandler`, centralized error handler (`errorMiddleware.js`), utilitasvalidasi input (`validators.js,`)
+- **Penanganan Error Handling & Validasi** : pembuatan `AppError`, `asyncHandler`, centralized error handler (`errorMiddleware.js`), utilitas validasi input (`validators.js`).
 - **Integrasi Gemini AI** : integrasi layanan diagnosa penyakit daun berbasis Google Gemini AI
   (`geminiService.js`), endpoint autentikasi (`register`, `login`, `refresh`, `logout`) + modul awal, serta
   pengujian unit tahap pertama.

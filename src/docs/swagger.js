@@ -4,7 +4,7 @@ const swaggerSpec = {
     title: "AgriSense AI RESTful Web Service API",
     version: "1.0.0",
     description:
-      "Dokumentasi resmi RESTful Web Service **AgriSense AI** (Final Project Pengembangan Web Service 2026). Dibangun dengan Node.js, Express.js, PostgreSQL (`db_Tanamanku` / Supabase), Sequelize ORM, JWT Authentication & RBAC, Multer File Upload, dan Google Gemini AI.",
+      "Dokumentasi resmi RESTful Web Service **AgriSense AI** (Final Project Pengembangan Web Service 2026). Dibangun dengan Node.js, Express.js, PostgreSQL (`dbAgrisense` / Supabase), Sequelize ORM, JWT Authentication & RBAC, Multer File Upload, dan Google Gemini AI.",
     contact: {
       name: "Danar Rohman Rozaqi (0233)",
     },
