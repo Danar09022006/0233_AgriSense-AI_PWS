@@ -25,6 +25,10 @@ const DIAGNOSIS_RESPONSE_SCHEMA = {
   required: ["disease_name", "confidence_score", "symptoms", "treatment_recommendation"],
 };
 
+const FAST_GENERATION_CONFIG = {
+  thinking_level: "minimal",
+};
+
 let genAiClient = null;
 
 function getClient() {
@@ -37,6 +41,34 @@ function getClient() {
   return genAiClient;
 }
 
+function mapGeminiError(err) {
+  if (err instanceof AppError) {
+    return err;
+  }
+  const status = Number(err?.status || err?.statusCode || 0);
+  const message = err?.message || "Gemini AI request failed";
+
+  if (status === 429 || /RESOURCE_EXHAUSTED|quota|rate limit/i.test(message)) {
+    return new AppError(
+      "Batas kuota / rate limit Gemini API sementara tercapai. Silakan coba lagi beberapa saat lagi.",
+      429,
+    );
+  }
+  if (status === 401 || status === 403 || /API_KEY|API key|PERMISSION_DENIED/i.test(message)) {
+    return new AppError(
+      "Konfigurasi GEMINI_API_KEY tidak valid atau tidak memiliki izin akses model.",
+      502,
+    );
+  }
+  if (status === 404 || /not found/i.test(message)) {
+    return new AppError(
+      `Model Gemini (${env.gemini.model}) tidak ditemukan. Periksa variabel GEMINI_MODEL.`,
+      502,
+    );
+  }
+  return new AppError(`Gemini AI error: ${message}`, 502);
+}
+
 export async function analyzePlantDisease({ base64Image, mimeType, plantName, species }) {
   const client = getClient();
 
@@ -47,18 +79,24 @@ export async function analyzePlantDisease({ base64Image, mimeType, plantName, sp
     'Jika foto menunjukkan daun sehat, isi disease_name dengan "Tanaman Sehat" dan berikan saran perawatan preventif.',
   ].join(" ");
 
-  const interaction = await client.interactions.create({
-    model: env.gemini.model,
-    input: [
-      { type: "text", text: prompt },
-      { type: "image", data: base64Image, mime_type: mimeType },
-    ],
-    response_format: {
-      type: "text",
-      mime_type: "application/json",
-      schema: DIAGNOSIS_RESPONSE_SCHEMA,
-    },
-  });
+  let interaction;
+  try {
+    interaction = await client.interactions.create({
+      model: env.gemini.model,
+      generation_config: FAST_GENERATION_CONFIG,
+      input: [
+        { type: "text", text: prompt },
+        { type: "image", data: base64Image, mime_type: mimeType },
+      ],
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: DIAGNOSIS_RESPONSE_SCHEMA,
+      },
+    });
+  } catch (err) {
+    throw mapGeminiError(err);
+  }
 
   const rawText = interaction.output_text;
   if (!rawText) {
